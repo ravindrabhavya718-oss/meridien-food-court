@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#851d25">
+<meta name="description" content="Raghu's Meridien Food Court — restaurant website concept. Explore a sample menu, ordering and table reservation demo.">
+<title>Raghu’s Meridien Food Court | Kakinada</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="assets/qr.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="demo-strip"><span>Restaurant website concept</span><span class="dot"></span><span>Sample menu · Demo orders &amp; bookings</span></div>
+<header class="header">
+ <div class="nav-shell wrap">
+  <a class="brand" href="#home" aria-label="Raghu's Meridien Food Court home"><span class="brand-pre">RAGHU'S</span><strong>Meridien<span>.</span></strong><span class="brand-post">F O O D &nbsp; C O U R T</span></a>
+  <button class="mobile-toggle icon-button" id="mobile-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav id="navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#about">About</a><a href="#reservation">Reservation</a><a href="#contact">Contact</a></nav>
+  <div class="nav-actions"><button class="cart-button" data-action="cart" aria-label="Open food cart"><span class="bag-icon"></span><span>Cart</span><span id="cart-count" class="cart-count">0</span></button><a class="button primary nav-order" href="#menu">Order online <span>↗</span></a></div>
+ </div>
+</header>
+<main id="home">
+ <section class="hero wrap">
+  <div class="hero-copy">
+   <div class="eyebrow"><span></span> FAMILY DINING · KAKINADA</div>
+   <h1>A taste of<br><em>togetherness.</em></h1>
+   <p>From fragrant biryanis to smoky tandoori and comforting Indian classics — a table for every craving.</p>
+   <div class="hero-actions"><a class="button primary" href="#menu">Explore our menu <span>→</span></a><a class="button outline" href="#reservation">Reserve a table</a></div>
+   <div class="hero-foot"><span class="veg-mark veg"></span> Vegetarian <span class="small-divider"></span><span class="veg-mark nonveg"></span> Non-vegetarian</div>
+  </div>
+  <div class="hero-visual">
+   <div class="hero-photo" role="img" aria-label="Illustrative photograph of biryani served in a brass bowl"></div>
+   <div class="hero-label"><div class="seal">M</div><div><span>THE MERIDIEN EXPERIENCE</span><strong>Good food. Great moments.</strong></div></div>
+   <span class="image-note">Illustrative food photography</span>
+  </div>
+ </section>
+ <div class="cuisine-band"><div class="wrap"><span>Biryani</span><i>✦</i><span>Tandoori</span><i>✦</i><span>Chinese</span><i>✦</i><span>Indian</span></div></div>
+ <section class="menu-section wrap" id="menu">
+  <div class="section-heading"><div><div class="eyebrow"><span></span> FROM OUR KITCHEN</div><h2>Find your <em>favourite.</em></h2><p>Explore our illustrative menu, choose your dishes and try the ordering experience.</p></div><span class="sample-label">SAMPLE MENU &amp; PRICES</span></div>
+  <div id="table-notice" class="table-notice" hidden></div>
+  <div class="menu-controls"><div class="filters" id="filters" aria-label="Filter menu"></div><label class="search"><span aria-hidden="true">⌕</span><input id="search-menu" type="search" placeholder="Search dishes" aria-label="Search dishes"></label></div>
+  <div class="food-grid" id="food-grid"></div>
+ </section>
+ <section class="about" id="about"><div class="wrap about-inner">
+  <div class="about-photo"><img src="assets/restaurant-sign.webp" alt="Original Raghu's Meridien Food Court signboard"><span>Original restaurant signage</span></div>
+  <div class="about-copy"><div class="eyebrow"><span></span> OUR RESTAURANT</div><h2>Made for moments<br><em>that matter.</em></h2><p>Raghu’s Meridien Food Court is a family restaurant in Kakinada serving vegetarian and non-vegetarian dishes, with Biryani, Tandoori, Chinese and Indian cuisines.</p><p>Whether it's a meal with family, a catch-up with friends or a quick takeaway, explore a little something for everyone.</p><a class="text-link" href="#contact">Find us in Kakinada <span>→</span></a></div>
+ </div></section>
+ <section id="reservation" class="reservation wrap">
+ <div class="reservation-copy"><div class="eyebrow light"><span></span> AT YOUR TABLE</div><h2>Good company.<br><em>Great food.</em></h2><p>Choose a date, time and party size to try our simple reservation experience.</p><div class="booking-disclaimer">Demo only — no real reservations are made.</div><div class="reservation-visual food-photo food-4" aria-label="Illustrative Indian family feast" role="img"></div></div>
+ <form class="booking-form" id="booking-form">
+  <h3>Reserve your table</h3>
+  <div class="field-grid">
+   <label>Full name<input name="name" required maxlength="70" placeholder="Your name" autocomplete="name"></label>
+   <label>Phone number<input name="phone" type="tel" required pattern="[0-9+ ()-]{10,16}" placeholder="Your phone number" autocomplete="tel"></label>
+   <label>Date<input name="date" type="date" required></label>
+   <label>Time<input name="time" type="time" required></label>
+   <label>Guests<select name="guests" required><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+   <label>Preferred table<select name="table" id="booking-tables"></select></label>
+  </div>
+  <button type="submit" class="button primary full">Check &amp; save demo booking <span>→</span></button>
+  <p class="form-message" id="booking-message" role="status" aria-live="polite"></p>
+ </form></section>
+ <section id="contact" class="contact wrap">
+  <div><div class="eyebrow"><span></span> COME SAY HELLO</div><h2>See you at <em>Meridien.</em></h2><p>Raghu’s Meridien Food Court · Kakinada, Andhra Pradesh</p></div>
+  <div class="contact-grid">
+   <a class="contact-card" href="https://maps.app.goo.gl/ZNz5CvLvAXgnTCQj8" target="_blank" rel="noopener"><span class="contact-icon">⌖</span><div><strong>Find our restaurant</strong><span>Open Google Maps ↗</span></div></a>
+   <a class="contact-card" href="tel:+919381201898"><span class="contact-icon">☎</span><div><strong>Call us</strong><span>+91 93812 01898</span></div></a>
+   <a class="contact-card" href="https://www.instagram.com/meridien_food_court/" target="_blank" rel="noopener"><span class="contact-icon">◎</span><div><strong>Follow us</strong><span>@meridien_food_court ↗</span></div></a>
+   <a class="contact-card" href="https://wa.me/919381201898" target="_blank" rel="noopener"><span class="contact-icon">↗</span><div><strong>WhatsApp</strong><span>Start a chat ↗</span></div></a>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap footer-main"><a href="#home" class="brand footer-brand"><span class="brand-pre">RAGHU'S</span><strong>Meridien<span>.</span></strong><span class="brand-post">F O O D &nbsp; C O U R T</span></a><div class="footer-links"><a href="#menu">Menu</a><a href="#reservation">Reservation</a><button data-action="qr">QR menus</button><button data-action="admin">Demo admin</button></div></div><div class="wrap footer-bottom"><span>Meridien Food Court · Website concept</span><span>Sample content. Not an official live ordering website.</span></div></footer>
+<dialog id="cart-dialog" class="dialog drawer"><div class="dialog-header"><div><div class="eyebrow">YOUR SELECTION</div><h2>My order</h2></div><button class="close" data-close aria-label="Close cart">×</button></div><div class="dialog-body" id="cart-body"></div></dialog>
+<dialog id="qr-dialog" class="dialog"><div class="dialog-header"><div><div class="eyebrow">DIGITAL MENU</div><h2>Table QR codes</h2></div><button class="close" data-close aria-label="Close QR menu">×</button></div><div class="dialog-body"><p>Print a QR code for each demo table. After GitHub Pages deployment, open the hosted site and generate the codes there.</p><p id="qr-warning" class="notice"></p><label>Menu website URL<input id="qr-base" type="url" placeholder="https://yourname.github.io/repository/"></label><label>Table<select id="qr-table"></select></label><div id="qr-preview"></div><div class="form-message" id="qr-message" role="status"></div><div class="modal-actions"><button id="download-qr" class="button primary">Download QR image</button><a id="qr-open" class="button outline" target="_blank" rel="noopener">Open menu ↗</a></div></div></dialog>
+<dialog id="admin-dialog" class="dialog admin-dialog"><div class="dialog-header"><div><div class="eyebrow">MERIDIEN · DEMO</div><h2>Restaurant dashboard</h2></div><button class="close" data-close aria-label="Close dashboard">×</button></div><div class="dialog-body" id="admin-body"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body></html>
